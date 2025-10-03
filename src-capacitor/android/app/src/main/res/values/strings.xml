@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mali Kutumbh</string>
+    <string name="title_activity_main">Mali Kutumbh</string>
+    <string name="package_name">com.akkig.app</string>
+    <string name="custom_url_scheme">com.akkig.app</string>
+</resources>
