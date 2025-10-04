@@ -1,37 +1,3 @@
-<!-- <template>
-    <q-header elevated bordered>
-        <h4 class="q-ma-sm q-pa-sm-6">Bissness</h4>
-        <q-input v-model="search" bg-color="blue" standout debounce="300" placeholder="Search Bissness.." clearable>
-            <template v-slot:append>
-                <q-icon name="search" />
-            </template>
-        </q-input>
-    </q-header>
-</template>
-
-<script setup>
-import { ref, onMounted } from 'vue';
-import { useQuasar } from 'quasar'
-
-const $q = useQuasar()
-
-const bisnesslist = ref ()
-
-onMounted(() => {
-    showNotif()
-})
-
-function showNotif() {
-    $q.notify({
-        message: 'Bisness Comming Soon..',
-        color: 'orange',
-        position: 'top-right'
-    })
-}
-
-</script>
-
-<style></style> -->
 
 <template>
     <q-header elevated bordered>
