@@ -1,22 +1,51 @@
 <template>
   <div>
-    <q-header elevated bordered>
-      <h4 class="q-ma-sm q-pa-sm-6">Community</h4>
-      <!-- <q-input v-model="search" bg-color="blue" standout debounce="300" placeholder="Search by name or phone..."
-        clearable>
-        <template v-slot:append>
-          <q-icon name="search" />
+    <!-- Header -->
+    <q-header elevated class="bg-primary text-white">
+      <q-toolbar>
+
+        <template v-if="!showSearchInput">
+          <q-toolbar-title class="text-h5 text-weight-bold">
+            <q-icon name="diversity_1" class="q-mr-sm" />
+            Community
+          </q-toolbar-title>
+          <q-btn round dense flat icon="search" @click="showSearchInput = true" aria-label="Open Search" />
         </template>
-      </q-input> -->
+
+        <template v-else>
+          <q-btn flat round dense icon="arrow_back" color="white" @click="hideSearch" aria-label="Back" />
+          <q-input v-model="search" outlined dense debounce="300" bg-color="white" color="black"
+            class="q-ml-sm full-width rounded-borders text-black" input-class="text-black"
+            placeholder="Search by name or phone..." clearable autofocus>
+            <template v-slot:prepend>
+              <q-icon name="search" color="grey-7" />
+            </template>
+          </q-input>
+        </template>
+
+      </q-toolbar>
     </q-header>
-    <q-list bordered separator>
-      <q-item-label header>Offline</q-item-label>
+
+
+    <q-list bordered separator class="q-pa-md">
+      <q-inner-loading :showing="loading">
+        <template v-slot:default>
+          <q-spinner-dots color="primary" size="59px" />
+        </template>
+      </q-inner-loading>
+
+      <div v-if="!loading && filteredPeople.length === 0" class="text-center q-pa-md">
+        <q-icon name="sentiment_dissatisfied" size="lg" color="grey-6" />
+        <div class="text-h6 text-grey-7 q-mt-md">
+          No people found matching "{{ search }}".
+        </div>
+      </div>
 
       <q-item v-for="n in filteredPeople" :key="n.id" class="q-mb-sm" clickable v-ripple :href="'tel:' + n.Phone">
         <q-item-section avatar>
-          <q-avatar color="primary" text-color="white" class="pa-0">{{
-            n.EnglishName.charAt(4).toUpperCase()
-          }}</q-avatar>
+          <q-avatar color="primary" text-color="white" class="pa-0">
+            {{ n.EnglishName.charAt(0).toUpperCase() }}
+          </q-avatar>
         </q-item-section>
 
         <q-item-section>
@@ -25,72 +54,67 @@
         </q-item-section>
 
         <q-item-section side>
-              <q-icon name="call" color="primary" ></q-icon>
+          <q-icon name="call" color="primary"></q-icon>
         </q-item-section>
-             <q-item-section side>
+
+        <q-item-section side>
           <q-icon name="chat_bubble" color="primary" @click.prevent="openWhatsApp(n.Phone)"></q-icon>
         </q-item-section>
       </q-item>
     </q-list>
+
     <q-page-sticky position="bottom-right" :offset="[18, 18]">
       <q-btn fab icon="person_add" to="addtocommunity" color="orange" />
     </q-page-sticky>
   </div>
-  <!-- </div> -->
 </template>
+
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted } from 'vue'
 import { useQuasar } from 'quasar'
-import axios from 'axios';
+import axios from 'axios'
 
 const $q = useQuasar()
 
-onMounted(() => {
-  showNotif()
-  getAllContactList()
-})
-
-function showNotif() {
-  $q.notify({
-    message: 'Welcome To Community Page',
-    color: 'green',
-    position: 'top-right'
-  })
-}
-
+const showSearchInput = ref(false)
 const search = ref('')
 const people = ref([])
+const loading = ref(false)
+
+function hideSearch() {
+  search.value = ''
+  showSearchInput.value = false
+}
 
 const getAllContactList = () => {
+  loading.value = true
   axios.get('http://192.168.1.8:8000/getFullList').then(res => {
-    console.log(res.data);
     people.value = res.data
+    loading.value = false
+  }).catch(err =>{
+        $q.notify({ message: `${err}`, color: 'red', position: 'top' })
+    loading.value = false
   })
 }
 
-const openWhatsApp = (Phone) => {
+const openWhatsApp = Phone => {
   const cleanNumber = Phone.toString().replace(/[^0-9]/g, '')
-
-  const formattedNumber = cleanNumber.startsWith('91')
-    ? `+${cleanNumber}`
-    : `+91${cleanNumber}`
-
-  const url = `https://wa.me/${formattedNumber}`
-  window.open(url, '_blank')
+  const formattedNumber = cleanNumber.startsWith('91') ? `+${cleanNumber}` : `+91${cleanNumber}`
+  window.open(`https://wa.me/${formattedNumber}`, '_blank')
 }
 
 const filteredPeople = computed(() => {
   if (!search.value) return people.value
   const term = search.value.toLowerCase()
-  return people.value.filter(p =>
-    p.EnglishName.toLowerCase().includes(term) ||
-    p.Phone.toString().includes(term)
+  return people.value.filter(
+    p =>
+      p.EnglishName.toLowerCase().includes(term) ||
+      p.Phone.toString().includes(term)
   )
 })
-</script>
 
-<style lang="sass" scoped>
-.example-item
-  height: 70px
-  width: 350px
-</style>
+onMounted(() => {
+  //$q.notify({ message: 'Welcome To Community Page', color: 'green', position: 'top-right' })
+  getAllContactList()
+})
+</script>

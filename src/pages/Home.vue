@@ -1,77 +1,107 @@
 <template>
-    <div>
-        <q-img src="bg2.jpg" class="fit absolute"></q-img>
-
-        <q-card class="my-card text-white" style="background: radial-gradient(circle, #35a2ff 0%, #014a88 100%)">
-            <q-card-section>
-                <div class="text-h6">माळी कुटुंब अ‍ॅपमध्ये आपले स्वागत आहे</div>
-                <div class="text-subtitle2">अक्षय गजानन शेलकर यांच्या द्वारे</div>
-            </q-card-section>
-            <q-card-section class="q-pt-none">
-                {{ lorem }}
-            </q-card-section>
-        </q-card>
-
-        <div style="height: 7px;">
-
+    <q-page>
+        <div class="q-pa-md">
+            <q-card flat bordered class="welcome-card shadow-6 text-white"
+                style="background: linear-gradient(135deg, #35a2ff 0%, #014a88 100%)">
+                <q-card-section>
+                    <div class="text-h5 text-weight-bold">माळी कुटुंब अ‍ॅपमध्ये आपले स्वागत आहे</div>
+                    <div class="text-subtitle2 q-mt-sm">अक्षय गजानन शेलकर यांच्या द्वारे</div>
+                </q-card-section>
+                <q-card-section class="q-pt-none">
+                    {{ lorem }}
+                </q-card-section>
+            </q-card>
         </div>
-        <div class="q-gutter-md">
-            <q-carousel animated v-model="slide" arrows navigation infinite autoplay>
-                <q-carousel-slide :name="1" img-src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeKsmF9pT3Q_-Pe1F5zjR7Qi6j_PdSxtrfSTdPZF9tpargro2Nz0gI44t7z-O3mjQJC-E&usqp=CAU" />
-                <q-carousel-slide :name="2" img-src="https://akm-img-a-in.tosshub.com/indiatoday/images/story/202503/jyotiba-phule-savitribai-phule-24433990-16x9_0.jpeg?VersionId=mPVLv1PUoh4LCqXAThtH82rokQk1Byme" />
-                <q-carousel-slide :name="3" img-src="https://img.theweek.in/content/dam/week/week/news/entertainment/images/2025/4/24/pa-1.jpg" />
-                <!-- <q-carousel-slide :name="4" img-src="https://cdn.quasar.dev/img/quasar.jpg" /> -->
+
+
+        <div class="q-pa-md">
+            <q-carousel v-model="aboutSlide" arrows navigation animated swipeable infinite autoplay
+                      transition-prev="scale"
+        transition-next="scale" height="240px"
+                class="rounded-borders shadow-4 bg-white overflow-hidden">
+    
+                <q-carousel-slide name="1" class="flex flex-center column text-center text-white"
+                    style="background: linear-gradient(135deg, #42a5f5, #478ed1)">
+                    <q-icon name="groups" color="white" size="64px" class="q-mb-sm animate-bounce" />
+                    <div class="text-h6 text-weight-bold">Connect People</div>
+                    <div class="text-caption text-white q-mt-xs">
+                        सर्व सदस्यांना एकाच ठिकाणी जोडण्याचा आमचा प्रयत्न.
+                    </div>
+                </q-carousel-slide>
+
+                <q-carousel-slide name="2" class="flex flex-center column text-center text-white"
+                    style="background: linear-gradient(135deg, #43cea2, #185a9d)">
+                    <q-icon name="business_center" color="white" size="64px" class="q-mb-sm animate-bounce" />
+                    <div class="text-h6 text-weight-bold">Support Local Business</div>
+                    <div class="text-caption text-white q-mt-xs">
+                        समुदायातील व्यवसायांना प्रोत्साहन व वाढीस मदत.
+                    </div>
+                </q-carousel-slide>
+
+                <q-carousel-slide name="3" class="flex flex-center column text-center text-white"
+                    style="background: linear-gradient(135deg, #ff9966, #ff5e62)">
+                    <q-icon name="event_available" color="white" size="64px" class="q-mb-sm animate-bounce" />
+                    <div class="text-h6 text-weight-bold">Community Events</div>
+                    <div class="text-caption text-white q-mt-xs">
+                        समाजातील कार्यक्रम, सण व उपक्रमांची माहिती एका क्लिकवर.
+                    </div>
+                </q-carousel-slide>
             </q-carousel>
-
-            <!-- <div>
-                <q-img src="savta.jpg" fit="contain" ></q-img>
-            </div> -->
-
-            <!-- <q-carousel v-model="slide" transition-prev="jump-right" transition-next="jump-left" swipeable animated
-                control-type="outline" control-color="white" prev-icon="arrow_left" next-icon="arrow_right" autoplay
-                navigation-icon="radio_button_unchecked" padding arrows height="200px"
-                class="bg-purple text-white shadow-1 rounded-borders">
-                <q-carousel-slide name="style" class="column no-wrap flex-center">
-                    <q-icon name="style" size="56px" />
-                    <div class="q-mt-md text-center">
-                        {{ lorem }}
-                    </div>
-                </q-carousel-slide>
-                <q-carousel-slide name="tv" class="column no-wrap flex-center">
-                    <q-icon name="live_tv" size="56px" />
-                    <div class="q-mt-md text-center">
-                        {{ lorem }}
-                    </div>
-                </q-carousel-slide>
-                <q-carousel-slide name="layers" class="column no-wrap flex-center">
-                    <q-icon name="layers" size="56px" />
-                    <div class="q-mt-md text-center">
-                        {{ lorem }}
-                    </div>
-                </q-carousel-slide>
-                <q-carousel-slide name="map" class="column no-wrap flex-center">
-                    <q-icon name="terrain" size="56px" />
-                    <div class="q-mt-md text-center">
-                        {{ lorem }}
-                    </div>
-                </q-carousel-slide>
-            </q-carousel> -->
         </div>
-    </div>
+
+        <div class="q-pa-md">
+            <q-img
+                src="https://akm-img-a-in.tosshub.com/indiatoday/images/story/202503/jyotiba-phule-savitribai-phule-24433990-16x9_0.jpeg?VersionId=mPVLv1PUoh4LCqXAThtH82rokQk1Byme">
+                <div class="absolute-bottom text-subtitle1 text-center">
+                    महात्मा फुले यांच्या चरणी समर्पित
+                </div>
+            </q-img>
+        </div>
+
+    </q-page>
 </template>
 
 <script setup>
 import { ref } from 'vue'
 
-
 const slide = ref(1)
-const lorem = 'एक आधुनिक कम्युनिटी अ‍ॅप जे लोक, व्यवसाय आणि सेवा यांना एका ठिकाणी जोडते. माहितीपूर्ण रहा, सहकार्य करा आणि आपल्या स्थानिक नेटवर्कसोबत एकत्र वाढा.'
+const aboutSlide = ref('1')
 
+const lorem =
+    'एक आधुनिक कम्युनिटी अ‍ॅप जे लोक, व्यवसाय आणि सेवा यांना एका ठिकाणी जोडते. माहितीपूर्ण रहा, सहकार्य करा आणि आपल्या स्थानिक नेटवर्कसोबत एकत्र वाढा.'
 
+// Dummy Current Affairs
+const newsList = ref([
+    { title: 'देशातील नवीन आर्थिक धोरणाची घोषणा', date: '09 Oct 2025', link: '#' },
+    { title: 'महत्त्वाचे राजकीय निर्णय आज', date: '08 Oct 2025', link: '#' },
+    { title: 'स्थानिक समुदायासाठी नवीन योजना', date: '07 Oct 2025', link: '#' },
+    { title: 'शालेय अभ्यासक्रमात सुधारणा', date: '06 Oct 2025', link: '#' },
+])
+
+const openNews = (link) => {
+    window.open(link, '_blank')
+}
 </script>
 
 <style lang="sass" scoped>
-.my-card
+.welcome-card
   width: 100%
-  max-width: 100%  
+  max-width: 100%
+  border-radius: 12px
 </style>
+
+<style scoped>
+.animate-bounce {
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+</style>
+

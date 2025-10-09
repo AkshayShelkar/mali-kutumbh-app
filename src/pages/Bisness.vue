@@ -1,198 +1,141 @@
 <template>
   <q-layout view="lHh lpr lFf">
+    <!-- Header -->
     <q-header elevated class="bg-primary text-white">
       <q-toolbar>
-        <q-toolbar-title class="text-h5 text-weight-bold">
-          <q-icon name="storefront" class="q-mr-sm" />
-          Community Businesses
-        </q-toolbar-title>
 
-        <q-btn v-if="!showSearchInput" round dense flat icon="search" @click="showSearchInput = true"
-          aria-label="Open Search" />
-      </q-toolbar>
+        <!-- Normal Header -->
+        <template v-if="!showSearchInput">
+          <q-toolbar-title class="text-h6 text-weight-bold flex items-center">
+            <q-icon name="storefront" class="q-mr-sm" :color="$q.dark.isActive ? 'white' : 'white'" size="24px" />
+             Businesses
+          </q-toolbar-title>
 
-      <q-toolbar v-if="showSearchInput" class="bg-white q-py-sm">
-        <q-input v-model="search" dark standout="bg-blue-grey-1 text-black" class="full-width rounded-borders"
-          debounce="300" placeholder="Search for a business, owner, or category..." clearable autofocus>
-          <template v-slot:prepend>
-            <q-icon name="search" color="grey-7" />
-          </template>
-          <template v-slot:append>
-            <q-btn flat round dense icon="close" color="grey-7" @click="hideSearch" aria-label="Close Search" />
-          </template>
-        </q-input>
+          <q-btn round dense flat icon="search" @click="showSearchInput = true" aria-label="Open Search"
+            :color="$q.dark.isActive ? 'white' : 'white'" />
+        </template>
+
+        <!-- Search Header -->
+        <template v-else>
+          <q-btn flat round dense icon="arrow_back" color="white" @click="hideSearch" aria-label="Back" />
+
+          <q-input v-model="search" outlined dense debounce="300" bg-color="white" color="black"
+            class="q-ml-sm full-width rounded-borders text-black" input-class="text-black"
+            placeholder="Search for a business, owner, or category..." clearable autofocus>
+            <template v-slot:prepend>
+              <q-icon name="search" color="grey-7" />
+            </template>
+          </q-input>
+        </template>
       </q-toolbar>
     </q-header>
 
     <q-page-container>
-      <q-page class="q-pa-md">
+      <q-page class="q-pa-md" :class="$q.dark.isActive ? 'bg-grey-9' : 'bg-grey-1'">
+
         <div v-if="filteredBusinesses.length === 0" class="text-center q-pt-xl">
           <q-icon name="sentiment_dissatisfied" size="lg" color="grey-6" />
-          <div class="text-h6 text-grey-7 q-mt-md">
+          <div :class="$q.dark.isActive ? 'text-grey-4' : 'text-grey-7'" class="text-h6 q-mt-md">
             No businesses found matching "{{ search }}".
           </div>
         </div>
 
-        <div v-else class="row q-col-gutter-lg">
-          <q-card v-for="(business, index) in filteredBusinesses" :key="index"
-            class="col-12 col-sm-6 col-md-4 col-lg-3 shadow-6 business-card">
-            <q-img :src="business.image" :alt="business.name" ratio="16/9" class="business-img">
-              <div class="absolute-bottom text-subtitle2 text-weight-bold">
-                {{ business.category }}
-              </div>
-            </q-img>
+        <q-list v-else bordered class="rounded-borders" :class="$q.dark.isActive ? 'bg-grey-10' : 'bg-grey-2'">
+          <q-item v-for="(business, index) in filteredBusinesses" :key="index"
+            class="q-my-sm rounded-borders shadow-2 transition-all"
+            :class="$q.dark.isActive ? 'bg-grey-8 text-white' : 'bg-white text-dark'">
+            <q-item-section avatar top>
+              <q-avatar size="56px">
+                <img :src="business.image" :alt="business.name" />
+              </q-avatar>
+            </q-item-section>
 
-            <q-card-section>
-              <div class="text-h6 text-primary q-mb-xs">
+            <q-item-section>
+              <q-item-label
+                :class="$q.dark.isActive ? 'text-blue-3 text-h6 text-weight-medium' : 'text-primary text-h6 text-weight-medium'">
                 {{ business.name }}
-              </div>
-              <div class="text-caption text-weight-medium">
-                <q-icon name="person" class="q-mr-xs" color="blue-grey-6" />
+              </q-item-label>
+              <q-item-label caption :class="$q.dark.isActive ? 'text-grey-4' : 'text-grey-8'">
+                <q-icon name="person" size="xs" :color="$q.dark.isActive ? 'blue-3' : 'blue-grey-6'" class="q-mr-xs" />
                 {{ business.owner }}
-              </div>
-            </q-card-section>
-
-            <q-separator inset />
-
-            <q-card-section class="q-pt-sm">
-              <div class="text-body2 text-grey-8 q-mb-xs">
-                <q-icon name="place" class="q-mr-xs" color="red-6" />
+              </q-item-label>
+              <q-item-label caption :class="$q.dark.isActive ? 'text-grey-4' : 'text-grey-8'">
+                <q-icon name="category" size="xs" :color="$q.dark.isActive ? 'orange-3' : 'orange-6'" class="q-mr-xs" />
+                {{ business.category }}
+              </q-item-label>
+              <q-item-label caption :class="$q.dark.isActive ? 'text-grey-4' : 'text-grey-8'">
+                <q-icon name="place" size="xs" :color="$q.dark.isActive ? 'red-3' : 'red-6'" class="q-mr-xs" />
                 {{ business.address }}
-              </div>
-              <div class="text-body2 text-grey-8">
-                <q-icon name="call" class="q-mr-xs" color="teal-6" />
+              </q-item-label>
+              <q-item-label caption :class="$q.dark.isActive ? 'text-grey-4' : 'text-grey-8'">
+                <q-icon name="call" size="xs" :color="$q.dark.isActive ? 'teal-3' : 'teal-6'" class="q-mr-xs" />
                 {{ business.phone }}
-              </div>
-            </q-card-section>
+              </q-item-label>
+            </q-item-section>
 
-            <q-card-actions align="right" class="q-pa-md">
-              <q-btn round dense color="primary" icon="phone" :href="'tel:' + business.phone" title="Call" />
-              <q-btn round dense color="green-7" icon="mdi-whatsapp" @click="openWhatsApp(business.phone)"
-                title="WhatsApp" />
-              <q-btn round dense color="red-5" icon="map" :href="business.mapUrl" target="_blank" title="View on Map" />
-            </q-card-actions>
-          </q-card>
-        </div>
+            <q-item-section side top>
+              <div class="column items-end">
+                <q-btn flat dense round icon="phone" :color="$q.dark.isActive ? 'blue-3' : 'primary'"
+                  :href="'tel:' + business.phone" />
+                <q-btn flat dense round icon="mdi-whatsapp" :color="$q.dark.isActive ? 'green-4' : 'green-7'"
+                  @click="openWhatsApp(business.phone)" />
+                <q-btn flat dense round icon="map" :color="$q.dark.isActive ? 'red-4' : 'red-5'" :href="business.mapUrl"
+                  target="_blank" />
+              </div>
+            </q-item-section>
+          </q-item>
+        </q-list>
       </q-page>
     </q-page-container>
   </q-layout>
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue';
-import { useQuasar } from 'quasar';
-import '@quasar/extras/mdi-v6/mdi-v6.css';
+import { ref, computed } from 'vue'
+import { useQuasar } from 'quasar'
+import '@quasar/extras/mdi-v6/mdi-v6.css'
 
-const $q = useQuasar();
+const $q = useQuasar()
 
-// 1. New state to control search visibility
-const showSearchInput = ref(false);
+const showSearchInput = ref(false)
+const search = ref('')
 
-const search = ref('');
+function hideSearch() {
+  search.value = ''
+  showSearchInput.value = false
+}
 
-
-
-
-// Function to hide the search bar and clear the search term
-const hideSearch = () => {
-  showSearchInput.value = false;
-  search.value = ''; // Clear search term when hiding
-};
-
-// --- Business Data (Kept the same for completeness) ---
-
+// 🏢 Dummy Data
 const businesses = ref([
-  {
-    name: 'Shelkar Finances',
-    owner: 'Mr. Chetan Gajanan Shelkar',
-    category: 'Financial Services',
-    address: 'Amleshwar Nagar, Amalner',
-    phone: '8208662806',
-    image:
-      'https://picsum.photos/500/300?random=1',
-    mapUrl:
-      'https://www.google.com/maps/search/?api=1&query=Shelkar+Finances+Amleshwar+Nagar+Amalner',
-  },
-  {
-    name: 'Mahajan Printing Press',
-    owner: 'Mr. Naresh Mahajan',
-    category: 'Printing & Media',
-    address: 'Amleshwar Nagar, Amalner',
-    phone: '9876543210',
-    image:
-      'https://picsum.photos/500/300?random=2',
-    mapUrl:
-      'https://www.google.com/maps/search/?api=1&query=Mahajan+Printing+Press+Amleshwar+Nagar+Amalner',
-  },
-  {
-    name: 'Mali Bhushan News Paper',
-    owner: 'Mr. Bhimrao Mahajan',
-    category: 'Publishing',
-    address: 'Amleshwar Nagar, Amalner',
-    phone: '9876543211',
-    image:
-      'https://picsum.photos/500/300?random=3',
-    mapUrl:
-      'https://www.google.com/maps/search/?api=1&query=Mali+Bhushan+News+Paper+Amleshwar+Nagar+Amalner',
-  },
-  {
-    name: 'Sai Dj',
-    owner: 'Mr. Shailesh Mahajan',
-    category: 'Event Services',
-    address: 'Amleshwar Nagar, Amalner',
-    phone: '9876543212',
-    image:
-      'https://picsum.photos/500/300?random=4',
-    mapUrl:
-      'https://www.google.com/maps/search/?api=1&query=Sai+Dj+Amleshwar+Nagar+Amalner',
-  },
-  {
-    name: 'Pre Wedding Shoot',
-    owner: 'Mr. Mahajan Photographers',
-    category: 'Photography',
-    address: 'Mali Wada, Amalner',
-    phone: '9123456780',
-    image:
-      'https://picsum.photos/500/300?random=5',
-    mapUrl:
-      'https://www.google.com/maps/search/?api=1&query=Pre+Wedding+Shoot+Mali+Wada+Amalner',
-  },
-  {
-    name: 'Langa Mandap',
-    owner: 'Mr. Mahajan Madapwale',
-    category: 'Event Decor/Rental',
-    address: 'Shree Ram Colony, Amalner',
-    phone: '9988776655',
-    image:
-      'https://picsum.photos/500/300?random=6',
-    mapUrl:
-      'https://www.google.com/maps/search/?api=1&query=Langa+Mandap+Shree+Ram+Colony+Amalner',
-  },
-]);
+  { name: 'Shelkar Finances', owner: 'Mr. Chetan Gajanan Shelkar', category: 'Financial Services', address: 'Amleshwar Nagar, Amalner', phone: '8208662806', image: 'https://picsum.photos/500/300?random=1', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Shelkar+Finances+Amleshwar+Nagar+Amalner' },
+  { name: 'Mahajan Printing Press', owner: 'Mr. Naresh Mahajan', category: 'Printing & Media', address: 'Amleshwar Nagar, Amalner', phone: '9876543210', image: 'https://picsum.photos/500/300?random=2', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Mahajan+Printing+Press+Amleshwar+Nagar+Amalner' },
+  { name: 'Mali Bhushan', owner: 'Mr. Bhimrao Mahajan', category: 'Publishing', address: 'Amleshwar Nagar, Amalner', phone: '9876543211', image: 'https://picsum.photos/500/300?random=3', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Mali+Bhushan+News+Paper+Amleshwar+Nagar+Amalner' },
+  { name: 'Sai DJ', owner: 'Mr. Shailesh Mahajan', category: 'Event Services', address: 'Amleshwar Nagar, Amalner', phone: '9876543212', image: 'https://picsum.photos/500/300?random=4', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sai+Dj+Amleshwar+Nagar+Amalner' },
+  { name: 'Pre Wedding Shoot', owner: 'Mr. Mahajan Photographers', category: 'Photography', address: 'Mali Wada, Amalner', phone: '9123456780', image: 'https://picsum.photos/500/300?random=5', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Pre+Wedding+Shoot+Mali+Wada+Amalner' },
+  { name: 'Langa Mandap', owner: 'Mr. Mahajan Madapwale', category: 'Event Decor/Rental', address: 'Shree Ram Colony, Amalner', phone: '9988776655', image: 'https://picsum.photos/500/300?random=6', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Langa+Mandap+Shree+Ram+Colony+Amalner' }
+])
 
-// Improved filtering logic
 const filteredBusinesses = computed(() => {
-  const searchTerm = search.value.toLowerCase().trim();
-  if (!searchTerm) {
-    return businesses.value;
-  }
-  return businesses.value.filter(
-    (b) =>
-      b.name.toLowerCase().includes(searchTerm) ||
-      b.owner.toLowerCase().includes(searchTerm) ||
-      b.category.toLowerCase().includes(searchTerm) ||
-      b.address.toLowerCase().includes(searchTerm)
-  );
-});
+  const term = search.value.toLowerCase().trim()
+  if (!term) return businesses.value
+  return businesses.value.filter(b =>
+    [b.name, b.owner, b.category, b.address].some(field =>
+      field.toLowerCase().includes(term)
+    )
+  )
+})
 
 const openWhatsApp = (phone) => {
-  const cleanNumber = phone.replace(/[^0-9]/g, '');
-  let formattedNumber = cleanNumber;
-  if (!cleanNumber.startsWith('91')) {
-    formattedNumber = `91${cleanNumber}`;
-  }
-
-  const url = `https://wa.me/${formattedNumber}`;
-  window.open(url, '_blank');
-};
+  const clean = phone.replace(/[^0-9]/g, '')
+  const formatted = clean.startsWith('91') ? clean : `91${clean}`
+  window.open(`https://wa.me/${formatted}`, '_blank')
+}
 </script>
+
+<style lang="sass" scoped>
+.q-item
+  transition: all 0.3s ease
+  &:hover
+    transform: scale(1.01)
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15)
+</style>

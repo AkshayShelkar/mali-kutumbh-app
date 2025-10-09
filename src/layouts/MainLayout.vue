@@ -10,7 +10,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import Navbar from 'components/Navbar.vue'
-import { useQuasar } from 'quasar'
+// import { useQuasar } from 'quasar'
 
 const linksList = [
   {
@@ -57,27 +57,24 @@ const linksList = [
   }
 ]
 
-onMounted(() => {
-  showNotif()
-})
+// onMounted(() => {
+//   showNotif()
+// })
 
-const $q = useQuasar()
+// const $q = useQuasar()
 
-const leftDrawerOpen = ref(false)
+// const leftDrawerOpen = ref(false)
 
-function toggleLeftDrawer() {
-  leftDrawerOpen.value = !leftDrawerOpen.value
-}
+// function toggleLeftDrawer() {
+//   leftDrawerOpen.value = !leftDrawerOpen.value
+// }
 
-onMounted(() => {
-  showNotif()
-})
 
-function showNotif() {
-  $q.notify({
-    message: 'Welcome To Mali Kutumbh App',
-    color: 'green',
-    position:'top-right'
-  })
-}
+// function showNotif() {
+//   $q.notify({
+//     message: 'Welcome To Mali Kutumbh App',
+//     color: 'green',
+//     position:'top-right'
+//   })
+// }
 </script>

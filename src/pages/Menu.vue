@@ -1,51 +1,111 @@
 <template>
-  <q-header elevated class="bg-white text-black">
-    <q-toolbar>
+  <q-page :class="$q.dark.isActive ? 'bg-dark text-white' : 'bg-grey-2 text-dark'">
+    <!-- 🧑 Profile Header -->
+    <div class="q-pa-md text-center q-mb-md">
+      <q-avatar size="72px" color="primary" text-color="white" icon="person" />
+      <div class="text-h6 text-weight-bold q-mt-sm">माळी कुटुंब</div>
+      <div class="text-caption text-grey">आपले स्वागत आहे!</div>
+    </div>
 
-      <template v-if="!showSearchInput">
-        <q-toolbar-title class="text-h5 text-weight-bold">
-          <q-icon name="storefront" class="q-mr-sm" />
-          Businesses
-        </q-toolbar-title>
+    <!-- 🏠 Menu Grid -->
+    <div class="row q-col-gutter-md justify-center q-px-md">
+      <transition-group name="fade" tag="div" class="row q-col-gutter-md justify-center">
+        <q-card v-for="item in menuItems" :key="item.label"
+          :class="['col-6 col-sm-4 col-md-3 menu-card text-center', $q.dark.isActive ? 'bg-grey-10 text-white' : 'bg-white text-dark']"
+          @click="goTo(item.route)">
+          <div class="menu-card-inner q-pa-md flex flex-center column">
+            <q-icon :name="item.icon" size="48px" :color="item.color" />
+            <div class="text-subtitle1 q-mt-sm text-weight-bold">{{ item.label }}</div>
+            <div class="text-caption q-mt-xs text-grey">{{ item.desc }}</div>
+          </div>
+        </q-card>
+      </transition-group>
+    </div>
 
-        <q-btn round dense flat icon="search" @click="showSearchInput = true" aria-label="Open Search" />
-      </template>
+    <!-- 🌙 Stylish Theme Switch -->
+    <div class="q-mt-sm q-px-md">
+      <q-card flat bordered
+        :class="['theme-card flex justify-between items-center q-pa-md', $q.dark.isActive ? 'bg-grey-9 text-white' : 'bg-white text-dark']">
+        <div class="flex items-center">
+          <q-icon :name="isDarkMode ? 'dark_mode' : 'light_mode'" size="32px" color="primary" />
+          <div class="q-ml-md">
+            <div class="text-subtitle1 text-weight-bold">
+              {{ isDarkMode ? 'Dark Mode' : 'Light Mode' }}
+            </div>
+            <div class="text-caption text-grey">
+              {{ isDarkMode ? 'रात्रीसाठी सोयीस्कर थीम' : 'दिवसासाठी स्वच्छ दृश्य' }}
+            </div>
+          </div>
+        </div>
+        <q-toggle v-model="isDarkMode" color="primary" keep-color @update:model-value="toggleTheme" size="lg"
+          class="theme-toggle" />
+      </q-card>
+    </div>
 
-      <template v-else>
-        <q-btn flat round dense icon="arrow_back" color="black" @click="hideSearch" aria-label="Back" />
-
-        <q-input v-model="search" outlined dense debounce="300" bg-color="white" color="white" rounded
-          class="q-ml-sm full-width rounded-borders text-black" input-class="text-black"
-          placeholder="Search..." autofocus>
-          <template v-slot:prepend>
-            <q-icon name="search" color="grey-7" />
-          </template>
-        </q-input>
-      </template>
-
-    </q-toolbar>
-  </q-header>
+    <!-- 🔻 Footer -->
+    <div class="text-center q-mt-xl text-grey-7 text-caption">
+      © 2025 Mali Kutumbh | Created with ❤️ by Akshay Shelkar
+    </div>
+  </q-page>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import { useQuasar } from 'quasar'
+import { useRouter } from 'vue-router'
 
-const showSearchInput = ref(false)
-const search = ref('')
+const $q = useQuasar()
+const router = useRouter()
 
-// ✅ Hide search and clear input
-function hideSearch() {
-  search.value = ''          // clear text
-  showSearchInput.value = false  // hide search bar
+const isDarkMode = ref($q.dark.isActive)
+
+const toggleTheme = (val) => {
+  $q.dark.set(val)
+  localStorage.setItem('theme', val ? 'dark' : 'light')
 }
+
+// Restore saved theme on load
+if (localStorage.getItem('theme') === 'dark') {
+  $q.dark.set(true)
+  isDarkMode.value = true
+}
+
+const menuItems = ref([
+  { label: 'सदस्य', icon: 'groups', color: 'blue', desc: 'समुदायातील सदस्यांची यादी', route: '/community' },
+  { label: 'व्यवसाय', icon: 'storefront', color: 'orange', desc: 'स्थानिक व्यवसायांची माहिती', route: '/businesses' },
+  { label: 'कार्यक्रम', icon: 'event', color: 'purple', desc: 'समुदायातील कार्यक्रम पहा', route: '/events' },
+  { label: 'गॅलरी', icon: 'photo_library', color: 'pink', desc: 'फोटो व आठवणी पहा', route: '/gallery' },
+  { label: 'बातम्या', icon: 'newspaper', color: 'teal', desc: 'नवीन घडामोडी जाणून घ्या', route: '/news' },
+  { label: 'संपर्क', icon: 'support_agent', color: 'red', desc: 'प्रश्न? आम्हाला संपर्क करा', route: '/contact' }
+])
+
+const goTo = (route) => router.push(route)
 </script>
 
-<style>
-.body--light {
-  /* ... */
-}
+<style lang="sass" scoped>
+.menu-card
+  border-radius: 18px
+  transition: all 0.3s ease
+  cursor: pointer
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1)
+  height: 170px
+  display: flex
+  align-items: center
+  justify-content: center
+  &:hover
+    transform: translateY(-5px)
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15)
 
-.body--dark {
-  /* ... */
-}
+.theme-card
+  border-radius: 16px
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1)
+  transition: background 0.3s ease, color 0.3s ease
+
+.theme-toggle
+  transform: scale(1.2)
+
+.fade-enter-active, .fade-leave-active
+  transition: opacity 0.4s
+.fade-enter-from, .fade-leave-to
+  opacity: 0
 </style>
