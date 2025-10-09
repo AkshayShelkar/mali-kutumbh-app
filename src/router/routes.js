@@ -7,6 +7,7 @@ const routes = [
       {path: '/namelist', component: () => import('pages/Namecard.vue')},
       {path: '/help', component: () => import('pages/Help.vue')},
       {path: '/bisness', component: () => import('pages/Bisness.vue')},
+      {path: '/addtocommunity', component: () => import('pages/AddToCommunity.vue')},
       {path: '/menu', component: () => import('pages/Menu.vue')},
     ]
   },

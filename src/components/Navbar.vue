@@ -22,15 +22,23 @@
                         </q-item>
                         <q-separator :key="'sep' + index" v-if="menuItem.separator" />
                     </template>
-                </q-list>
-            </q-scroll-area>
-        </q-drawer> -->
-        <q-footer>
+</q-list>
+</q-scroll-area>
+</q-drawer> -->
+        <!-- <q-footer>
             <q-btn-group spread>
-                 <q-btn color="orange" text-color="black" size="md" no-caps stack icon="home" push label="Home" to="/" />
-                <q-btn color="yellow" text-color="black" size="md" no-caps stack push label="Community" icon="groups" to="namelist" />
-                <q-btn color="amber" text-color="black" size="md" no-caps stack icon="business_center" push label="Bissness" to="bisness" />
-                <q-btn color="orange" text-color="black" size="md" no-caps stack icon="apps" push label="Menu" to="menu" />
+                 <q-btn color="white" text-color="black" size="md" no-caps stack icon="home" push label="Home" to="/" />
+                <q-btn color="white" text-color="black" size="md" no-caps stack push label="Community" icon="groups" to="namelist" />
+                <q-btn color="white" text-color="black" size="md" no-caps stack icon="business_center" push label="Bissness" to="bisness" />
+                <q-btn color="white" text-color="black" size="md" no-caps stack icon="apps" push label="Menu" to="menu" />
+            </q-btn-group>
+        </q-footer> -->
+        <q-footer class="bg-white">
+            <q-btn-group spread flat>
+                <q-btn flat no-caps stack icon="home" label="Home" :text-color="isActive('/') ? 'primary' : 'black'" to="/" />
+                <q-btn flat no-caps stack icon="groups" label="Community" :text-color="isActive('/namelist') ? 'primary' : 'black'" to="/namelist" />
+                <q-btn flat no-caps stack icon="business_center" label="Business" :text-color="isActive('/bisness') ? 'primary' : 'black'" to="/bisness" />
+                <q-btn flat no-caps stack icon="apps" label="Menu" :text-color="isActive('/menu') ? 'primary' : 'black'" to="/menu" />
             </q-btn-group>
         </q-footer>
     </div>
@@ -38,30 +46,35 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useRoute } from 'vue-router'
 
-const menuList = [
-    {
-        icon: 'home',
-        path: '/',
-        label: 'Home',
-        separator: true
-    },
-    {
-        icon: 'list',
-        path: 'namelist',
-        label: 'All Contacts',
-        separator: false
-    },
-    {
-        icon: 'help',
-        iconColor: 'primary',
-        path: 'help',
-        label: 'Help',
-        separator: false
-    }
-]
+const route = useRoute()
+
+const isActive = (path) => route.path === path
+
+// const menuList = [
+//     {
+//         icon: 'home',
+//         path: '/',
+//         label: 'Home',
+//         separator: true
+//     },
+//     {
+//         icon: 'list',
+//         path: 'namelist',
+//         label: 'All Contacts',
+//         separator: false
+//     },
+//     {
+//         icon: 'help',
+//         iconColor: 'primary',
+//         path: 'help',
+//         label: 'Help',
+//         separator: false
+//     }
+// ]
 
 
-const navdrawer = ref(false)
+// const navdrawer = ref(false)
 
 </script>
