@@ -27,7 +27,7 @@
     </q-header>
 
 
-    <q-list bordered separator class="q-pa-md">
+    <q-list bordered separator class="full-width">
       <q-inner-loading :showing="loading">
         <template v-slot:default>
           <q-spinner-dots color="primary" size="59px" />

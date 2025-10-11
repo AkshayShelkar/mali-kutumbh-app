@@ -8,7 +8,7 @@
         <template v-if="!showSearchInput">
           <q-toolbar-title class="text-h6 text-weight-bold flex items-center">
             <q-icon name="storefront" class="q-mr-sm" :color="$q.dark.isActive ? 'white' : 'white'" size="24px" />
-             Businesses
+            Businesses
           </q-toolbar-title>
 
           <q-btn round dense flat icon="search" @click="showSearchInput = true" aria-label="Open Search"
@@ -111,8 +111,16 @@ const businesses = ref([
   { name: 'Mahajan Printing Press', owner: 'Mr. Naresh Mahajan', category: 'Printing & Media', address: 'Amleshwar Nagar, Amalner', phone: '9876543210', image: 'https://picsum.photos/500/300?random=2', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Mahajan+Printing+Press+Amleshwar+Nagar+Amalner' },
   { name: 'Mali Bhushan', owner: 'Mr. Bhimrao Mahajan', category: 'Publishing', address: 'Amleshwar Nagar, Amalner', phone: '9876543211', image: 'https://picsum.photos/500/300?random=3', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Mali+Bhushan+News+Paper+Amleshwar+Nagar+Amalner' },
   { name: 'Sai DJ', owner: 'Mr. Shailesh Mahajan', category: 'Event Services', address: 'Amleshwar Nagar, Amalner', phone: '9876543212', image: 'https://picsum.photos/500/300?random=4', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sai+Dj+Amleshwar+Nagar+Amalner' },
-  { name: 'Pre Wedding Shoot', owner: 'Mr. Mahajan Photographers', category: 'Photography', address: 'Mali Wada, Amalner', phone: '9123456780', image: 'https://picsum.photos/500/300?random=5', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Pre+Wedding+Shoot+Mali+Wada+Amalner' },
-  { name: 'Langa Mandap', owner: 'Mr. Mahajan Madapwale', category: 'Event Decor/Rental', address: 'Shree Ram Colony, Amalner', phone: '9988776655', image: 'https://picsum.photos/500/300?random=6', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Langa+Mandap+Shree+Ram+Colony+Amalner' }
+  {name: 'Pre Wedding Shoot',owner: 'Mr. Mahajan Photographers',category: 'Photography',address: 'Mali Wada, Amalner',phone: '9123456780',image: 'https://picsum.photos/500/300?random=5',mapUrl: 'https://www.google.com/maps/search/?api=1&query=Pre+Wedding+Shoot+Mali+Wada+Amalner'},
+  {name: 'Langa Mandap',owner: 'Mr. Mahajan Madapwale',category: 'Event Decor/Rental',address: 'Shree Ram Colony, Amalner',phone: '9988776655',image: 'https://picsum.photos/500/300?random=6',mapUrl: 'https://www.google.com/maps/search/?api=1&query=Langa+Mandap+Shree+Ram+Colony+Amalner'},
+  {name: 'Sakshi Beauty Parlour',owner: 'Mrs. Neha Patil',category: 'Beauty & Salon',address: 'Main Road, Amalner',phone: '9876543210',image: 'https://picsum.photos/500/300?random=7',mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sakshi+Beauty+Parlour+Main+Road+Amalner'},
+  {name: 'Tulsi Mobile Shop',owner: 'Mr. Rahul Mali',category: 'Electronics & Accessories',address: 'Station Road, Amalner',phone: '9612345678',image: 'https://picsum.photos/500/300?random=8',mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tulsi+Mobile+Shop+Station+Road+Amalner'},
+  {name: 'Green Leaf Caterers',owner: 'Mr. Ramesh Deshmukh',category: 'Catering Services',address: 'Ganesh Nagar, Amalner',phone: '9090909090',image: 'https://picsum.photos/500/300?random=9',mapUrl: 'https://www.google.com/maps/search/?api=1&query=Green+Leaf+Caterers+Ganesh+Nagar+Amalner'},
+  {name: 'Om Sai Electricals',owner: 'Mr. Ajay Pawar',category: 'Electrical Works',address: 'Near Bus Stand, Amalner',phone: '9822334455',image: 'https://picsum.photos/500/300?random=10',mapUrl: 'https://www.google.com/maps/search/?api=1&query=Om+Sai+Electricals+Bus+Stand+Amalner'},
+  {name: 'Mali Dairy Farm',owner: 'Mr. Santosh Mali',category: 'Dairy Products',address: 'Bhaskar Nagar, Amalner',phone: '9765123488',image: 'https://picsum.photos/500/300?random=11',mapUrl: 'https://www.google.com/maps/search/?api=1&query=Mali+Dairy+Farm+Bhaskar+Nagar+Amalner'},
+  {name: 'Sai Krupa Tent House',owner: 'Mr. Nitin Shinde',category: 'Event Rental',address: 'Near Hanuman Temple, Amalner',phone: '9786543210',image: 'https://picsum.photos/500/300?random=12',mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sai+Krupa+Tent+House+Hanuman+Temple+Amalner'},
+  {name: 'Omkar Kirana Stores',owner: 'Mrs. Pooja Jadhav',category: 'Grocery & Essentials',address: 'New Market Road, Amalner',phone: '9867452310',image: 'https://picsum.photos/500/300?random=13',mapUrl: 'https://www.google.com/maps/search/?api=1&query=Omkar+Kirana+Stores+New+Market+Road+Amalner'},
+  {name: 'Smart Tech Computer Services',owner: 'Mr. Pravin Patil',category: 'IT & Computer Repair',address: 'Ambedkar Chowk, Amalner',phone: '9977554433',image: 'https://picsum.photos/500/300?random=14',mapUrl: 'https://www.google.com/maps/search/?api=1&query=Smart+Tech+Computer+Services+Ambedkar+Chowk+Amalner' }
 ])
 
 const filteredBusinesses = computed(() => {

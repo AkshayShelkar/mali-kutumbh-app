@@ -23,7 +23,7 @@ const isActive = (path) => route.path === path
 
 <template>
     <div>
-        <q-footer :class="$q.dark.isActive ? 'bg-grey-10' : 'bg-white'">
+        <q-footer :class="$q.dark.isActive ? 'bg-grey-10' : 'bg-white'" bordered>
             <q-btn-group spread flat>
                 <q-btn flat no-caps stack icon="home" label="Home"
                     :text-color="isActive('/') ? 'primary' : ($q.dark.isActive ? 'white' : 'black')"
