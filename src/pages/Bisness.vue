@@ -1,5 +1,5 @@
 <template>
-  <q-layout view="lHh lpr lFf">
+  <q-layout >
     <!-- Header -->
     <q-header elevated class="bg-primary text-white">
       <q-toolbar>
@@ -31,7 +31,7 @@
     </q-header>
 
     <q-page-container>
-      <q-page class="q-pa-md" :class="$q.dark.isActive ? 'bg-grey-9' : 'bg-grey-1'">
+      <q-page :class="$q.dark.isActive ? 'bg-grey-9' : 'bg-grey-1'">
 
         <div v-if="filteredBusinesses.length === 0" class="text-center q-pt-xl">
           <q-icon name="sentiment_dissatisfied" size="lg" color="grey-6" />
@@ -40,10 +40,10 @@
           </div>
         </div>
 
-        <q-list v-else bordered class="rounded-borders" :class="$q.dark.isActive ? 'bg-grey-10' : 'bg-grey-2'">
+        <q-list v-else class="full-width" :class="$q.dark.isActive ? 'bg-grey-10' : 'bg-grey-2'"  separator> 
           <q-item v-for="(business, index) in filteredBusinesses" :key="index"
-            class="q-my-sm rounded-borders shadow-2 transition-all"
-            :class="$q.dark.isActive ? 'bg-grey-8 text-white' : 'bg-white text-dark'">
+           
+            :class="$q.dark.isActive ? 'bg-black-8 text-white' : 'bg-white text-dark'">
             <q-item-section avatar top>
               <q-avatar size="56px">
                 <img :src="business.image" :alt="business.name" />

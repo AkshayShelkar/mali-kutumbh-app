@@ -13,33 +13,31 @@
             </q-card>
         </div>
 
-        <!-- About Carousel -->
-        <div class="q-pa-md">
+        <div class="q-pa-sm">
             <q-carousel v-model="aboutSlide" arrows animated swipeable infinite autoplay transition-prev="scale"
-                transition-next="scale" height="200px" class="rounded-borders shadow-4 bg-white overflow-hidden">
-
-                <q-carousel-slide name="1" class="flex flex-center column text-center text-white"
+                transition-next="scale" height="160px" class="rounded-borders shadow-3 bg-white overflow-hidden">
+                <q-carousel-slide name="1" class="flex flex-center column text-center text-white q-pa-sm"
                     style="background: linear-gradient(135deg, #42a5f5, #478ed1)">
-                    <q-icon name="groups" color="white" size="64px" class="q-mb-sm animate-bounce" />
-                    <div class="text-h6 text-weight-bold">Connect People</div>
-                    <div class="text-caption text-white q-mt-md">
+                    <q-icon name="groups" color="white" size="48px" class="q-mb-xs animate-bounce" />
+                    <div class="text-subtitle1 text-weight-bold">Connect People</div>
+                    <div class="text-caption text-white q-mt-xs">
                         सर्व सदस्यांना एकाच ठिकाणी जोडण्याचा आमचा प्रयत्न.
                     </div>
                 </q-carousel-slide>
 
-                <q-carousel-slide name="2" class="flex flex-center column text-center text-white"
+                <q-carousel-slide name="2" class="flex flex-center column text-center text-white q-pa-sm"
                     style="background: linear-gradient(135deg, #43cea2, #185a9d)">
-                    <q-icon name="business_center" color="white" size="64px" class="q-mb-sm animate-bounce" />
-                    <div class="text-h6 text-weight-bold">Support Local Business</div>
+                    <q-icon name="business_center" color="white" size="48px" class="q-mb-xs animate-bounce" />
+                    <div class="text-subtitle1 text-weight-bold">Support Local Business</div>
                     <div class="text-caption text-white q-mt-xs">
                         समुदायातील व्यवसायांना प्रोत्साहन व वाढीस मदत.
                     </div>
                 </q-carousel-slide>
 
-                <q-carousel-slide name="3" class="flex flex-center column text-center text-white"
+                <q-carousel-slide name="3" class="flex flex-center column text-center text-white q-pa-sm"
                     style="background: linear-gradient(135deg, #ff9966, #ff5e62)">
-                    <q-icon name="event_available" color="white" size="64px" class="q-mb-sm animate-bounce" />
-                    <div class="text-h6 text-weight-bold">Community Events</div>
+                    <q-icon name="event_available" color="white" size="48px" class="q-mb-xs animate-bounce" />
+                    <div class="text-subtitle1 text-weight-bold">Community Events</div>
                     <div class="text-caption text-white q-mt-xs">
                         समाजातील कार्यक्रम, सण व उपक्रमांची माहिती एका क्लिकवर.
                     </div>
@@ -47,37 +45,25 @@
             </q-carousel>
         </div>
 
-        <!-- 🌿 Suvichar Section -->
-<div class="q-pa-md">
-  <div class="text-h6 text-weight-bold q-mb-sm flex items-center">
-    <q-icon name="format_quote" color="primary" size="sm" class="q-mr-sm" />
-    Suvichar (Thought of the Day)
-  </div>
 
-  <q-carousel
-    v-model="suvicharSlide"
-    animated
-    swipeable
-    arrows
-    infinite
-    height="140px"
-    transition-prev="jump-left"
-    transition-next="jump-right"
-    class="rounded-borders shadow-3"
-    :class="$q.dark.isActive ? 'bg-grey-10 text-white' : 'bg-white text-dark'"
-  >
-    <q-carousel-slide
-      v-for="(quote, index) in suvicharList"
-      :key="index"
-      :name="index"
-      class="flex flex-center column text-center q-pa-md"
-    >
-      <q-icon name="format_quote" size="28px" color="primary" class="q-mb-sm" />
-      <div class="text-body1 text-italic q-mb-xs">{{ quote.text }}</div>
-      <div class="text-caption text-grey">{{ quote.author }}</div>
-    </q-carousel-slide>
-  </q-carousel>
-</div>
+        <!-- 🌿 Suvichar Section -->
+        <div class="q-pa-md">
+            <div class="text-h6 text-weight-bold q-mb-sm flex items-center">
+                <q-icon name="format_quote" color="primary" size="sm" class="q-mr-sm" />
+                Suvichar (Thought of the Day)
+            </div>
+
+            <q-carousel v-model="suvicharSlide" animated swipeable arrows infinite height="140px"
+                transition-prev="jump-left" transition-next="jump-right" class="rounded-borders shadow-3"
+                :class="$q.dark.isActive ? 'bg-grey-10 text-white' : 'bg-white text-dark'">
+                <q-carousel-slide v-for="(quote, index) in suvicharList" :key="index" :name="index"
+                    class="flex flex-center column text-center q-pa-md">
+                    <q-icon name="format_quote" size="28px" color="primary" class="q-mb-sm" />
+                    <div class="text-body1 text-italic q-mb-xs">{{ quote.text }}</div>
+                    <div class="text-caption text-grey">{{ quote.author }}</div>
+                </q-carousel-slide>
+            </q-carousel>
+        </div>
 
 
         <!-- Upcoming Events Section -->
@@ -96,7 +82,7 @@
 
                     <q-item-section>
                         <q-item-label class="text-weight-bold text-primary text-subtitle1">{{ event.name
-                        }}</q-item-label>
+                            }}</q-item-label>
                         <q-item-label caption class="text-grey-7">
                             <q-icon name="schedule" size="14px" class="q-mr-xs" />
                             {{ event.date }} | {{ event.time }}
@@ -150,11 +136,11 @@ const newsList = ref([
 const suvicharSlide = ref(0)
 
 const suvicharList = ref([
-  { text: 'ज्ञान हीच खरी शक्ती आहे.', author: 'म. फुले' },
-  { text: 'यश म्हणजे तयारी आणि संधी यांचा संगम आहे.', author: 'Zig Ziglar' },
-  { text: 'आपले स्वप्न मोठे ठेवा आणि त्यावर विश्वास ठेवा.', author: 'Dr. A.P.J. Abdul Kalam' },
-  { text: 'परिश्रमाशिवाय यश मिळत नाही.', author: 'लोकमान्य टिळक' },
-  { text: 'जीवनात नेहमी सकारात्मक विचार ठेवा.', author: 'Swami Vivekananda' }
+    { text: 'ज्ञान हीच खरी शक्ती आहे.', author: 'म. फुले' },
+    { text: 'यश म्हणजे तयारी आणि संधी यांचा संगम आहे.', author: 'Zig Ziglar' },
+    { text: 'आपले स्वप्न मोठे ठेवा आणि त्यावर विश्वास ठेवा.', author: 'Dr. A.P.J. Abdul Kalam' },
+    { text: 'परिश्रमाशिवाय यश मिळत नाही.', author: 'लोकमान्य टिळक' },
+    { text: 'जीवनात नेहमी सकारात्मक विचार ठेवा.', author: 'Swami Vivekananda' }
 ])
 
 // Dummy Events
